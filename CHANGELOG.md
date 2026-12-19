@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-19
+
+Claude Desktop can now drive ult: from a chat it lists your machines and repos, syncs a repo on any machine to a branch and starts a coding agent there, then watches and steers it, while you keep control of what it may touch with `desktop_access`. Update ult on the Mac that runs Claude Desktop and on every machine it should reach.
+
+### Added
+
+- Claude Desktop can drive ult: `ult mcp --desktop` is an MCP server for apps outside ult (`ult mcp --desktop --print-config` prints the entry to paste into Claude Desktop). It can list your machines and repos, sync a repo on any machine to a branch (fetch, switch, fast-forward only; it refuses rather than stash, reset or merge, or leave commits on a detached HEAD behind) and start an agent session there with a first prompt, then watch and steer it later, also after restarts.
+- Sessions it starts show `desktop` in the new PARENT column of `ult ls` and `started by desktop` in the session details. By default it can read your own sessions but not type into or close them; `desktop_access` (`off`, `own`, `read`, `all`), `allow_remote_spawn.desktop` and `approve_policy.desktop` in the config change what it may do.
+- When you stop a Claude Desktop tool call, it ends in ultd too: a cancelled `ult_wait` stops waiting (here and on the other machine) and its slot is free at once, so cancelled waits never lock the other tools out. Any other cancelled call still finishes and only its answer is dropped: a stopped `ult_repo_sync` completes its git rather than leaving lock files or a half-switched branch.
+- Protocol 1.5. Older clients and daemons keep working with it; `ult mcp --desktop` needs ultd from this version on the machine Claude Desktop runs on.
+
+### Fixed
+
+- `ult_repo_sync` in a `--single-branch` or `--depth` clone no longer changes the clone's `remote.origin.fetch`: it fetches the branch it needs on every sync and writes only that branch's own upstream, so your `git fetch` and `git pull` keep working after the branch is deleted on origin.
+- Calls to another machine that run at the same time (several waits, or a status beside a wait) no longer fail with "address already in use": each opens its own tunnel socket.
+- The first prompt of a session started with `ult spawn --prompt` could wait 30 seconds before it was typed, when the agent printed its banner and went quiet very quickly.
+- Rare program output with a stray ESC just before a sequence the attach view drops could reset the whole terminal, clearing the region over the bar.
+
 ## [0.5.0] - 2026-12-17
 
 Git repos now live inside workspaces: connect a project's repos, see their state on the home screen, switch between them in a big Repositories popup and work in a lazygit-style Git view with a coloured commit timeline, review-style diffs and the mouse, on any machine. Interrupted sessions on one machine no longer block the others. Update ult on every machine: git work on a machine needs this version there.

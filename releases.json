@@ -2,10 +2,74 @@
   "schema": 1,
   "product": "ult",
   "repo": "ulab24/ult",
-  "generated": "2026-12-17T13:51:45Z",
-  "latest": "v0.5.0",
+  "generated": "2026-12-19T10:00:05Z",
+  "latest": "v0.6.0",
   "signing_key_fingerprint": "09F881428CD9EA8B8471384B9E17F9109A9978C1",
   "releases": [
+    {
+      "version": "0.6.0",
+      "tag": "v0.6.0",
+      "date": "2026-12-19",
+      "prerelease": false,
+      "summary": "Claude Desktop can now drive ult: from a chat it lists your machines and repos, syncs a repo on any machine to a branch and starts a coding agent there, then watches and steers it, while you keep control of what it may touch with `desktop_access`. Update ult on the Mac that runs Claude Desktop and on every machine it should reach.",
+      "sections": [
+        {
+          "name": "Added",
+          "key": "added",
+          "items": [
+            "Claude Desktop can drive ult: `ult mcp --desktop` is an MCP server for apps outside ult (`ult mcp --desktop --print-config` prints the entry to paste into Claude Desktop). It can list your machines and repos, sync a repo on any machine to a branch (fetch, switch, fast-forward only; it refuses rather than stash, reset or merge, or leave commits on a detached HEAD behind) and start an agent session there with a first prompt, then watch and steer it later, also after restarts.",
+            "Sessions it starts show `desktop` in the new PARENT column of `ult ls` and `started by desktop` in the session details. By default it can read your own sessions but not type into or close them; `desktop_access` (`off`, `own`, `read`, `all`), `allow_remote_spawn.desktop` and `approve_policy.desktop` in the config change what it may do.",
+            "When you stop a Claude Desktop tool call, it ends in ultd too: a cancelled `ult_wait` stops waiting (here and on the other machine) and its slot is free at once, so cancelled waits never lock the other tools out. Any other cancelled call still finishes and only its answer is dropped: a stopped `ult_repo_sync` completes its git rather than leaving lock files or a half-switched branch.",
+            "Protocol 1.5. Older clients and daemons keep working with it; `ult mcp --desktop` needs ultd from this version on the machine Claude Desktop runs on."
+          ]
+        },
+        {
+          "name": "Fixed",
+          "key": "fixed",
+          "items": [
+            "`ult_repo_sync` in a `--single-branch` or `--depth` clone no longer changes the clone's `remote.origin.fetch`: it fetches the branch it needs on every sync and writes only that branch's own upstream, so your `git fetch` and `git pull` keep working after the branch is deleted on origin.",
+            "Calls to another machine that run at the same time (several waits, or a status beside a wait) no longer fail with \"address already in use\": each opens its own tunnel socket.",
+            "The first prompt of a session started with `ult spawn --prompt` could wait 30 seconds before it was typed, when the agent printed its banner and went quiet very quickly.",
+            "Rare program output with a stray ESC just before a sequence the attach view drops could reset the whole terminal, clearing the region over the bar."
+          ]
+        }
+      ],
+      "url": "https://github.com/ulab24/ult/releases/tag/v0.6.0",
+      "compare_url": "https://github.com/ulab24/ult/compare/v0.5.0...v0.6.0",
+      "assets": [
+        {
+          "name": "ult-v0.6.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/ulab24/ult/releases/download/v0.6.0/ult-v0.6.0-linux-arm64.tar.gz",
+          "sha256": "46a32beef54f2ddbbd7cd6e7d21119b686d7ddeeedec8236cd3bb79cc38aee99"
+        },
+        {
+          "name": "ult-v0.6.0-linux-x64.tar.gz",
+          "os": "linux",
+          "arch": "x64",
+          "url": "https://github.com/ulab24/ult/releases/download/v0.6.0/ult-v0.6.0-linux-x64.tar.gz",
+          "sha256": "104b5dfb956707c195ea23660cf6af0b81207e98e8e7594fa3466ba9854d6c20"
+        },
+        {
+          "name": "ult-v0.6.0-macos-arm64.tar.gz",
+          "os": "macos",
+          "arch": "arm64",
+          "url": "https://github.com/ulab24/ult/releases/download/v0.6.0/ult-v0.6.0-macos-arm64.tar.gz",
+          "sha256": "bf308a9f60ee4bd84018d117f37825f3ca55da6d613d6649e27d45dac6bac910"
+        },
+        {
+          "name": "ult-v0.6.0-macos-x64.tar.gz",
+          "os": "macos",
+          "arch": "x64",
+          "url": "https://github.com/ulab24/ult/releases/download/v0.6.0/ult-v0.6.0-macos-x64.tar.gz",
+          "sha256": "d676c256c98a1ec73d97ce676f788c8b95088148cd4812ef03e30ec5c6a6ae2f"
+        }
+      ],
+      "checksums_url": "https://github.com/ulab24/ult/releases/download/v0.6.0/checksums.txt",
+      "signature_url": "https://github.com/ulab24/ult/releases/download/v0.6.0/checksums.txt.asc",
+      "notes_md": "Claude Desktop can now drive ult: from a chat it lists your machines and repos, syncs a repo on any machine to a branch and starts a coding agent there, then watches and steers it, while you keep control of what it may touch with `desktop_access`. Update ult on the Mac that runs Claude Desktop and on every machine it should reach.\n\n### Added\n\n- Claude Desktop can drive ult: `ult mcp --desktop` is an MCP server for apps outside ult (`ult mcp --desktop --print-config` prints the entry to paste into Claude Desktop). It can list your machines and repos, sync a repo on any machine to a branch (fetch, switch, fast-forward only; it refuses rather than stash, reset or merge, or leave commits on a detached HEAD behind) and start an agent session there with a first prompt, then watch and steer it later, also after restarts.\n- Sessions it starts show `desktop` in the new PARENT column of `ult ls` and `started by desktop` in the session details. By default it can read your own sessions but not type into or close them; `desktop_access` (`off`, `own`, `read`, `all`), `allow_remote_spawn.desktop` and `approve_policy.desktop` in the config change what it may do.\n- When you stop a Claude Desktop tool call, it ends in ultd too: a cancelled `ult_wait` stops waiting (here and on the other machine) and its slot is free at once, so cancelled waits never lock the other tools out. Any other cancelled call still finishes and only its answer is dropped: a stopped `ult_repo_sync` completes its git rather than leaving lock files or a half-switched branch.\n- Protocol 1.5. Older clients and daemons keep working with it; `ult mcp --desktop` needs ultd from this version on the machine Claude Desktop runs on.\n\n### Fixed\n\n- `ult_repo_sync` in a `--single-branch` or `--depth` clone no longer changes the clone's `remote.origin.fetch`: it fetches the branch it needs on every sync and writes only that branch's own upstream, so your `git fetch` and `git pull` keep working after the branch is deleted on origin.\n- Calls to another machine that run at the same time (several waits, or a status beside a wait) no longer fail with \"address already in use\": each opens its own tunnel socket.\n- The first prompt of a session started with `ult spawn --prompt` could wait 30 seconds before it was typed, when the agent printed its banner and went quiet very quickly.\n- Rare program output with a stray ESC just before a sequence the attach view drops could reset the whole terminal, clearing the region over the bar.\n\n---\n\n### Install or upgrade\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/ulab24/ult/main/install.sh | bash -s -- --version=v0.6.0\n```\n\nRun it again to upgrade. Linux and macOS, x64 and arm64. Update every machine you connect to with ult, so they run the same version.\n\n### Downloads\n\n| Platform | Archive | SHA-256 |\n|---|---|---|\n| Linux arm64 | [`ult-v0.6.0-linux-arm64.tar.gz`](https://github.com/ulab24/ult/releases/download/v0.6.0/ult-v0.6.0-linux-arm64.tar.gz) | `46a32beef54f2ddb…` |\n| Linux x64 | [`ult-v0.6.0-linux-x64.tar.gz`](https://github.com/ulab24/ult/releases/download/v0.6.0/ult-v0.6.0-linux-x64.tar.gz) | `104b5dfb956707c1…` |\n| macOS arm64 | [`ult-v0.6.0-macos-arm64.tar.gz`](https://github.com/ulab24/ult/releases/download/v0.6.0/ult-v0.6.0-macos-arm64.tar.gz) | `bf308a9f60ee4bd8…` |\n| macOS x64 | [`ult-v0.6.0-macos-x64.tar.gz`](https://github.com/ulab24/ult/releases/download/v0.6.0/ult-v0.6.0-macos-x64.tar.gz) | `d676c256c98a1ec7…` |\n\n`checksums.txt` lists the full hashes and is signed (`checksums.txt.asc`) with the ulab24 release key, fingerprint `09F8 8142 8CD9 EA8B 8471 384B 9E17 F910 9A99 78C1`. The installer checks the signature and the hash before it installs anything.\n\n**Full changelog**: https://github.com/ulab24/ult/compare/v0.5.0...v0.6.0\n"
+    },
     {
       "version": "0.5.0",
       "tag": "v0.5.0",

@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-20
+
+The Git view gets a description area for commit messages, shows by itself which branches have commits to pull, and runs your git hooks as your terminal does. Update ult on every machine your repos are on: hooks run there.
+
+### Added
+
+- The commit dialog (`c`, `w`) has a Description area under the Summary line: `tab` moves between them, `enter` in the summary or `^s` commits, `^o` continues in nvim. What you typed is kept when you close it or a hook refuses the commit, and shown again at the next `c`.
+- While the Git view is open, ult fetches the repo's remotes in the background every 2 minutes, so `[3]` shows `↓N` on each branch that has commits to pull, its bottom border how many branches do, and the Command log which ones gained some. `repo_autofetch` in the config (or `ult.opt.repo_autofetch`) sets another time or `off`.
+
+### Changed
+
+- A commit, merge, rebase, cherry-pick or revert may take 10 minutes instead of 60 seconds, so a pre-commit hook has time to build and test.
+- When a hook refuses a commit, the Command log shows the last 12 lines of its output, not only the first.
+
+### Fixed
+
+- Git hooks failed with `npx: command not found` (or the same for `cargo`, `go`, `python`) when ult's daemon was started without your shell's `PATH`, as over ssh or by a desktop app. Hooks and git's helpers now get the `PATH` and variables of your login shell.
+
 ## [0.6.0] - 2026-12-19
 
 Claude Desktop can now drive ult: from a chat it lists your machines and repos, syncs a repo on any machine to a branch and starts a coding agent there, then watches and steers it, while you keep control of what it may touch with `desktop_access`. Update ult on the Mac that runs Claude Desktop and on every machine it should reach.

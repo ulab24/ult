@@ -2,6 +2,31 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-26
+
+The Workspaces, Sessions and Machines boxes stay beside an open session, so you switch with one click or a few keys. The Git view shows tags in the commit list and opens a terminal in any worktree. Only the ult you look at needs the update; other machines can keep 0.6.1.
+
+### Added
+
+- The Workspaces, Sessions and Machines boxes stay at the left while a session is open at the right (on terminals of at least 110 columns and 24 rows), also beside split panes. One click opens another session, on any machine, without going through the main screen. `^B b` hides and shows them, and ult remembers the choice; on a smaller terminal it opens them over the session.
+- `^B s` moves the keyboard to the boxes: `j` `k` and `enter` open a session, `/` filters, `y` and `n` answer a blocked one, `esc` goes back.
+- Lua actions `sidebar.toggle` and `sidebar.focus`.
+- `[4]` Commits in the Git view shows the tags on a commit before its message, in the same colours as the timeline (`+N` when there are more), and `/` finds commits by tag name.
+- `!` in the Git view opens a terminal in the repo's folder, and in `[2]` Worktrees in the selected worktree, main or linked, also when the repo opens nvim.
+- File drop, `^B m` and focus reports work in split panes, and a program there gets the keyboard modes it asks for (Shift+Enter in Claude Code).
+
+### Changed
+
+- When the tabs under a session do not fit, the line shows the ones around the open tab, with arrows and the number out of sight on each side. Before, the last tabs were left out without a sign.
+- `^B s` in a split chooses the session in the boxes instead of on the main screen.
+- When the Git view opens on a worktree, the cursor of `[2]` Worktrees starts on that worktree, not on the main one.
+
+### Fixed
+
+- The 10th tab and later under a session did not react to the mouse.
+- With file drop on, Esc could reach the program only with the next key.
+- `^o` in a submodule's Git view failed with an invalid session name.
+
 ## [0.6.1] - 2026-12-20
 
 The Git view gets a description area for commit messages, shows by itself which branches have commits to pull, and runs your git hooks as your terminal does. Update ult on every machine your repos are on: hooks run there.

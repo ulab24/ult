@@ -2,10 +2,84 @@
   "schema": 1,
   "product": "ult",
   "repo": "ulab24/ult",
-  "generated": "2026-12-20T07:20:01Z",
-  "latest": "v0.6.1",
+  "generated": "2026-12-25T20:59:54Z",
+  "latest": "v0.7.0",
   "signing_key_fingerprint": "09F881428CD9EA8B8471384B9E17F9109A9978C1",
   "releases": [
+    {
+      "version": "0.7.0",
+      "tag": "v0.7.0",
+      "date": "2026-12-26",
+      "prerelease": false,
+      "summary": "The Workspaces, Sessions and Machines boxes stay beside an open session, so you switch with one click or a few keys. The Git view shows tags in the commit list and opens a terminal in any worktree. Only the ult you look at needs the update; other machines can keep 0.6.1.",
+      "sections": [
+        {
+          "name": "Added",
+          "key": "added",
+          "items": [
+            "The Workspaces, Sessions and Machines boxes stay at the left while a session is open at the right (on terminals of at least 110 columns and 24 rows), also beside split panes. One click opens another session, on any machine, without going through the main screen. `^B b` hides and shows them, and ult remembers the choice; on a smaller terminal it opens them over the session.",
+            "`^B s` moves the keyboard to the boxes: `j` `k` and `enter` open a session, `/` filters, `y` and `n` answer a blocked one, `esc` goes back.",
+            "Lua actions `sidebar.toggle` and `sidebar.focus`.",
+            "`[4]` Commits in the Git view shows the tags on a commit before its message, in the same colours as the timeline (`+N` when there are more), and `/` finds commits by tag name.",
+            "`!` in the Git view opens a terminal in the repo's folder, and in `[2]` Worktrees in the selected worktree, main or linked, also when the repo opens nvim.",
+            "File drop, `^B m` and focus reports work in split panes, and a program there gets the keyboard modes it asks for (Shift+Enter in Claude Code)."
+          ]
+        },
+        {
+          "name": "Changed",
+          "key": "changed",
+          "items": [
+            "When the tabs under a session do not fit, the line shows the ones around the open tab, with arrows and the number out of sight on each side. Before, the last tabs were left out without a sign.",
+            "`^B s` in a split chooses the session in the boxes instead of on the main screen.",
+            "When the Git view opens on a worktree, the cursor of `[2]` Worktrees starts on that worktree, not on the main one."
+          ]
+        },
+        {
+          "name": "Fixed",
+          "key": "fixed",
+          "items": [
+            "The 10th tab and later under a session did not react to the mouse.",
+            "With file drop on, Esc could reach the program only with the next key.",
+            "`^o` in a submodule's Git view failed with an invalid session name."
+          ]
+        }
+      ],
+      "url": "https://github.com/ulab24/ult/releases/tag/v0.7.0",
+      "compare_url": "https://github.com/ulab24/ult/compare/v0.6.1...v0.7.0",
+      "assets": [
+        {
+          "name": "ult-v0.7.0-linux-arm64.tar.gz",
+          "os": "linux",
+          "arch": "arm64",
+          "url": "https://github.com/ulab24/ult/releases/download/v0.7.0/ult-v0.7.0-linux-arm64.tar.gz",
+          "sha256": "efb7623a22fa825ea072c42a4ffa67fd1ab73b672d941ff008113bf40f75818f"
+        },
+        {
+          "name": "ult-v0.7.0-linux-x64.tar.gz",
+          "os": "linux",
+          "arch": "x64",
+          "url": "https://github.com/ulab24/ult/releases/download/v0.7.0/ult-v0.7.0-linux-x64.tar.gz",
+          "sha256": "f8828202ef0e25bdd4585c73ca63a5e4a5686ecd82da4557dc77d0ca2f5d60db"
+        },
+        {
+          "name": "ult-v0.7.0-macos-arm64.tar.gz",
+          "os": "macos",
+          "arch": "arm64",
+          "url": "https://github.com/ulab24/ult/releases/download/v0.7.0/ult-v0.7.0-macos-arm64.tar.gz",
+          "sha256": "39e55b80c7bd73758693ae505e0c170e8bdeb9895b52c8b045f29d7fdf86498e"
+        },
+        {
+          "name": "ult-v0.7.0-macos-x64.tar.gz",
+          "os": "macos",
+          "arch": "x64",
+          "url": "https://github.com/ulab24/ult/releases/download/v0.7.0/ult-v0.7.0-macos-x64.tar.gz",
+          "sha256": "29d283eabc27333f4d321aabdd45d9717da1ec89d73148ccea96791952d855ce"
+        }
+      ],
+      "checksums_url": "https://github.com/ulab24/ult/releases/download/v0.7.0/checksums.txt",
+      "signature_url": "https://github.com/ulab24/ult/releases/download/v0.7.0/checksums.txt.asc",
+      "notes_md": "The Workspaces, Sessions and Machines boxes stay beside an open session, so you switch with one click or a few keys. The Git view shows tags in the commit list and opens a terminal in any worktree. Only the ult you look at needs the update; other machines can keep 0.6.1.\n\n### Added\n\n- The Workspaces, Sessions and Machines boxes stay at the left while a session is open at the right (on terminals of at least 110 columns and 24 rows), also beside split panes. One click opens another session, on any machine, without going through the main screen. `^B b` hides and shows them, and ult remembers the choice; on a smaller terminal it opens them over the session.\n- `^B s` moves the keyboard to the boxes: `j` `k` and `enter` open a session, `/` filters, `y` and `n` answer a blocked one, `esc` goes back.\n- Lua actions `sidebar.toggle` and `sidebar.focus`.\n- `[4]` Commits in the Git view shows the tags on a commit before its message, in the same colours as the timeline (`+N` when there are more), and `/` finds commits by tag name.\n- `!` in the Git view opens a terminal in the repo's folder, and in `[2]` Worktrees in the selected worktree, main or linked, also when the repo opens nvim.\n- File drop, `^B m` and focus reports work in split panes, and a program there gets the keyboard modes it asks for (Shift+Enter in Claude Code).\n\n### Changed\n\n- When the tabs under a session do not fit, the line shows the ones around the open tab, with arrows and the number out of sight on each side. Before, the last tabs were left out without a sign.\n- `^B s` in a split chooses the session in the boxes instead of on the main screen.\n- When the Git view opens on a worktree, the cursor of `[2]` Worktrees starts on that worktree, not on the main one.\n\n### Fixed\n\n- The 10th tab and later under a session did not react to the mouse.\n- With file drop on, Esc could reach the program only with the next key.\n- `^o` in a submodule's Git view failed with an invalid session name.\n\n---\n\n### Install or upgrade\n\n```sh\ncurl -fsSL https://raw.githubusercontent.com/ulab24/ult/main/install.sh | bash -s -- --version=v0.7.0\n```\n\nRun it again to upgrade. Linux and macOS, x64 and arm64. Update every machine you connect to with ult, so they run the same version.\n\n### Downloads\n\n| Platform | Archive | SHA-256 |\n|---|---|---|\n| Linux arm64 | [`ult-v0.7.0-linux-arm64.tar.gz`](https://github.com/ulab24/ult/releases/download/v0.7.0/ult-v0.7.0-linux-arm64.tar.gz) | `efb7623a22fa825e…` |\n| Linux x64 | [`ult-v0.7.0-linux-x64.tar.gz`](https://github.com/ulab24/ult/releases/download/v0.7.0/ult-v0.7.0-linux-x64.tar.gz) | `f8828202ef0e25bd…` |\n| macOS arm64 | [`ult-v0.7.0-macos-arm64.tar.gz`](https://github.com/ulab24/ult/releases/download/v0.7.0/ult-v0.7.0-macos-arm64.tar.gz) | `39e55b80c7bd7375…` |\n| macOS x64 | [`ult-v0.7.0-macos-x64.tar.gz`](https://github.com/ulab24/ult/releases/download/v0.7.0/ult-v0.7.0-macos-x64.tar.gz) | `29d283eabc27333f…` |\n\n`checksums.txt` lists the full hashes and is signed (`checksums.txt.asc`) with the ulab24 release key, fingerprint `09F8 8142 8CD9 EA8B 8471 384B 9E17 F910 9A99 78C1`. The installer checks the signature and the hash before it installs anything.\n\n**Full changelog**: https://github.com/ulab24/ult/compare/v0.6.1...v0.7.0\n"
+    },
     {
       "version": "0.6.1",
       "tag": "v0.6.1",
